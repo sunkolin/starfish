@@ -1,7 +1,6 @@
-package com.starfish.example;
+package com.starfish.core.model;
 
 import com.starfish.core.util.JsonUtil;
-import com.starfish.core.model.RankList;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
