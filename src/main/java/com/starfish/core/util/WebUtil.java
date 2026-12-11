@@ -1,21 +1,17 @@
 package com.starfish.core.util;
 
 import cn.hutool.http.HttpUtil;
-import com.fasterxml.jackson.annotation.JsonProperty;
 import com.google.common.base.Joiner;
 import com.google.common.base.Strings;
 import com.starfish.core.enumeration.ResultEnum;
 import com.starfish.core.exception.CustomException;
 import com.starfish.core.model.Result;
-import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 import com.google.common.collect.Lists;
 import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpMethod;
-import org.springframework.http.ResponseEntity;
 import org.jspecify.annotations.Nullable;
 import org.springframework.util.StreamUtils;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 import org.springframework.web.util.HtmlUtils;
 import org.springframework.web.util.JavaScriptUtils;
 
@@ -59,7 +55,7 @@ public class WebUtil extends HtmlUtils {
     private static final List<String> MEDIA_CONTENT_TYPE_LIST = Lists
             .newArrayList("application/x-mpegURL", "application/octet-stream", "video", "audio");
 
-    private static final RestTemplate REST_TEMPLATE = new RestTemplate();
+    private static final RestClient REST_CLIENT = RestClient.builder().build();
 
     static {
         initContentType();
@@ -209,7 +205,7 @@ public class WebUtil extends HtmlUtils {
 
         // 判断是否可以访问
         try {
-            HttpHeaders httpHeaders = REST_TEMPLATE.headForHeaders(url);
+            HttpHeaders httpHeaders = REST_CLIENT.head().uri(url).retrieve().toBodilessEntity().getHeaders();
             String contentType = httpHeaders.getFirst("Content-Type");
             log.info("get media contentType,url={},contentType={}", url, contentType);
             // 如果没有Content-Type，返回false
