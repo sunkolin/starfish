@@ -3,7 +3,7 @@ package com.starfish.common.push;
 import com.starfish.core.enumeration.ResultEnum;
 import com.starfish.core.model.Result;
 import com.starfish.core.util.JsonUtil;
-import com.starfish.core.util.RestTemplates;
+import com.starfish.core.util.RestClientUtil;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -37,7 +37,7 @@ public class BarkPushService implements Push {
 
         // 对象转json，如果对象中字段是null，不输出。原因：传null到bark接口中会有各种奇怪的错误。
         String body = JsonUtil.toJson(param);
-        ResponseEntity<String> responseEntity = RestTemplates.exchangeSkipSsl(url, HttpMethod.POST, null, null, body, String.class);
+        ResponseEntity<String> responseEntity = RestClientUtil.exchangeSkipSsl(url, HttpMethod.POST, null, null, body, String.class);
         if (!HttpStatus.OK.equals(responseEntity.getStatusCode())) {
             return Result.fail(ResultEnum.BARK_PUSH_RESPONSE_STATUS_CODE_ERROR);
         }

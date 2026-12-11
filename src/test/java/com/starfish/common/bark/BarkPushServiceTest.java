@@ -18,7 +18,7 @@ import java.util.Date;
  * @since 2026-01-06
  */
 @Slf4j
-@Disabled("Bark offline")
+//@Disabled("Bark offline")
 public class BarkPushServiceTest {
 
     public static final String OFFICIAL_CHANNEL_DEVICE_KEY = "JzsnpBXdzX7Xd5jiWZLKL";

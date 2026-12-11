@@ -3,7 +3,7 @@ package com.starfish.core.client.impl;
 import com.starfish.core.client.WeatherClient;
 import com.starfish.core.client.request.WeatherRequest;
 import com.starfish.core.client.response.WeatherResponse;
-import com.starfish.core.util.RestTemplates;
+import com.starfish.core.util.RestClientUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.ResponseEntity;
@@ -30,7 +30,7 @@ public class WeatherClientImpl implements WeatherClient {
     @Override
     public WeatherResponse getWeather(WeatherRequest weatherRequest) {
         Map<String, String> params = Map.of("city", weatherRequest.getCityName());
-        ResponseEntity<WeatherResponse> responseEntity = RestTemplates.exchange(GET_WEATHER_BY_CITY_NAME_URL, HttpMethod.GET, null, params, null, WeatherResponse.class);
+        ResponseEntity<WeatherResponse> responseEntity = RestClientUtil.exchange(GET_WEATHER_BY_CITY_NAME_URL, HttpMethod.GET, null, params, null, WeatherResponse.class);
         return responseEntity.getBody();
     }
 

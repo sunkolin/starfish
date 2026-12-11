@@ -2,7 +2,7 @@ package com.starfish.common.push;
 
 import com.starfish.core.enumeration.ResultEnum;
 import com.starfish.core.model.Result;
-import com.starfish.core.util.RestTemplates;
+import com.starfish.core.util.RestClientUtil;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -49,7 +49,7 @@ public class PushDeerPushService implements Push {
         params.put("type", param.getType());
         String url = pushDeerProperties.getBaseUrl() + pushDeerProperties.getMessagePushUrl();
         ResponseEntity<String> responseEntity =
-                RestTemplates.exchange(url, HttpMethod.POST, null, params, null, String.class);
+                RestClientUtil.exchange(url, HttpMethod.POST, null, params, null, String.class);
         if (!HttpStatus.OK.equals(responseEntity.getStatusCode())) {
             return Result.fail(ResultEnum.PUSH_DEER_PUSH_RESPONSE_STATUS_CODE_ERROR);
         }
