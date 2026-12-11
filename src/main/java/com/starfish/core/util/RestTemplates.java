@@ -25,7 +25,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * RestTemplates
+ * RestTemplates，使用RestClientUtil替代
  * 使用方式有两种
  * 1 RestTemplate restTemplate = RestTemplates.buildRestTemplate();
  * 2 RestTemplate superRestTemplate = RestTemplates.buildRestTemplatePlus();
@@ -35,6 +35,7 @@ import java.util.Map;
  * @since 2020-10-16
  */
 @SuppressWarnings("unused")
+@Deprecated
 public final class RestTemplates {
 
     /**
